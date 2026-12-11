@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invoice Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Invoice Checker</h1><p>Upload an invoice. The tool reads it and tells you if it is safe to approve.</p></header>
+<main>
+    <form id="uploadForm" class="card">
+        <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif">
+        <button type="submit" id="uploadBtn">Read invoice</button>
+        <span id="busy" hidden>Reading… this takes 5–20 seconds</span>
+    </form>
+    <p id="message" class="error" hidden></p>
+    <div id="list"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

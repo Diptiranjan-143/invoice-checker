@@ -1,0 +1,23 @@
+body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; color: #1f2937; }
+header { background: #1e3a8a; color: #fff; padding: 20px 30px; }
+header h1 { margin: 0 0 4px; }
+header p { margin: 0; opacity: .85; }
+main { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+button { padding: 8px 16px; border: 0; border-radius: 5px; cursor: pointer; font-size: 14px; color: #fff; background: #1e3a8a; }
+button:disabled { opacity: .5; cursor: wait; }
+button.green { background: #15803d; } button.red { background: #b91c1c; }
+.error { color: #b91c1c; font-weight: bold; }
+.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.badge { padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; }
+.READY { background: #dcfce7; color: #166534; }
+.NEEDS_REVIEW { background: #fef3c7; color: #92400e; }
+.APPROVED { background: #bbf7d0; color: #14532d; }
+.REJECTED { background: #fecaca; color: #7f1d1d; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.grid div span { display: block; font-size: 12px; color: #6b7280; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px; border-bottom: 1px solid #e5e7eb; }
+.issues { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 8px 12px; margin: 12px 0; }
+.issues ul { margin: 4px 0 0; padding-left: 18px; }
+.actions { margin-top: 12px; display: flex; gap: 8px; }
