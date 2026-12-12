@@ -82,6 +82,19 @@ public class InvoiceService {
             issues.add("POSSIBLE DUPLICATE: an invoice with the same vendor and invoice number already exists.");
         }
 
+        // 1b. NEW: similar invoice = same vendor + same invoice date + same total, but a DIFFERENT invoice number
+        if (inv.vendorName != null && inv.invoiceDate != null && inv.total != null) {
+            for (Invoice other : repo.findByVendorNameIgnoreCaseAndInvoiceDateAndTotal(
+                    inv.vendorName, inv.invoiceDate, inv.total)) {
+                boolean sameNumber = inv.invoiceNumber != null && inv.invoiceNumber.equalsIgnoreCase(other.invoiceNumber);
+                if (!sameNumber) {   // same number is already reported by the check above
+                    issues.add("SIMILAR INVOICE: same vendor, invoice date and total as invoice #"
+                            + other.invoiceNumber + " (the invoice number is different). Check that it is not a double bill.");
+                    break;           // one warning is enough
+                }
+            }
+        }
+
         // 2. Missing fields
         if (inv.vendorName == null) issues.add("Vendor name is missing.");
         if (inv.invoiceNumber == null) issues.add("Invoice number is missing.");

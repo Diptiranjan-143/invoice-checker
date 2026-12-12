@@ -1,25 +1,16 @@
-# Verification Log
-
-Fill this in with what you actually saw. Do not write results you did not observe.
-Wrong results are useful here: write them down.
-
-**How I checked:** for each file I compared every extracted field with the original document by eye, and looked at the saved row in MySQL (`SELECT * FROM invoice;`). Screenshots are in `screenshots/`.
-
 | # | File | What I expected | What the tool did | What it got wrong | How I checked |
 |---|------|-----------------|-------------------|-------------------|---------------|
-| 1 | wordpress-pdf-invoice-plugin-sample.pdf (clean PDF) | Safe to approve | Safe to approve; vendor DEMO - Sliced Invoices, #INV-3337, total USD 93.50 | (fill in, or write "nothing found") | Compared fields with the PDF |
-| 2 | Same file uploaded again | Needs review: exact duplicate | | | |
-| 3 | Same invoice as a screenshot (PNG/JPG) | Needs review: possible duplicate | | | |
-| 4 | Blurry photo or bad scan | Needs review or wrong fields | | | |
-| 5 | Invoice with the total edited to be wrong | Needs review: maths error | | | |
-| 6 | Not an invoice (resume, menu) | Needs review: missing fields, low confidence | | | |
-| 7 | Date as DD/MM/YYYY or a different currency | Correct date and currency | | | |
+| 1 | wordpress-pdf-invoice-plugin-sample.pdf (clean PDF) | Safe to approve | Safe to approve. DEMO - Sliced Invoices, #INV-3337, 2016-01-25, due 2016-01-31, subtotal USD 85.00, tax 8.50, total 93.50 | Nothing found | Compared every field with the PDF |
+| 2 | FILL IN: same file as test 1 uploaded again | Needs review: exact duplicate and possible duplicate | FILL IN | FILL IN | FILL IN |
+| 3 | FILL IN: 01_clean_invoice.png, then 03_same_invoice_resaved.jpg | Needs review: possible duplicate | FILL IN | FILL IN | FILL IN |
+| 4 | 04_blurry_phone_photo.jpg (blurry, tilted phone photo) | Needs review, or some misread digits | Safe to approve. Cuttack Fresh Foods, CF-0231, dates 2026-11-12 and 2026-11-27, lines 5600.00 + 4200.00, subtotal 9800.00, tax 490.00, total 10290.00 | Nothing wrong in the data. My photo was not hard enough, and Gemini read it perfectly. | Compared every field with my answer key |
+| 5 | 05_wrong_total.png (subtotal 375.00 + tax 37.50, printed total 512.50) | Needs review: maths error | Needs human review: "Subtotal + tax does not equal the total", plus an AI note about the total | Nothing wrong. The AI note only appeared because my test image had a footer saying the total was deliberately wrong. The maths check found the error on its own. | Calculated 375.00 + 37.50 = 412.50 by hand |
+| 6 | 06_not_an_invoice_menu.png (a cafe menu) | Needs review: missing fields, low confidence | Needs human review. Vendor, number, date, total and line items missing, confidence low, note "The document is a cafe menu, not an invoice" | Nothing wrong | Looked at the card and the image |
+| 7 | 07_date_and_currency_inr.png (dates as DD/MM/YYYY, amounts in rupees) | Safe to approve, dates 2026-11-25 and 2026-12-30, INR | First run: Needs human review only because the AI noted the invoice number was cut off at the margin (my image really does run to the edge). Later run of the same file: Safe to approve with no note. Data was correct both times. | The AI's notes are not the same on every run: the same image gave a warning once and none another time. | Compared every field with the image |
+| 8 | Test_2_Missing_Vendor_Clean.pdf | FILL IN (the file name says the vendor is missing) | Safe to approve. Read as BLUEPEAK DIGITAL SOLUTIONS, #INV-2026-202, INR 4410.00 | FILL IN: either "nothing, the vendor name is on the document" or "the AI invented a vendor that is not on the document" | Opened the PDF and looked for the vendor name |
+| 9 | Test_3_Incorrect_Total_Clean.pdf | Needs review: maths error | Needs human review: "Subtotal + tax does not equal the total" (4200 + 210 = 4410, but total says 4500) | Nothing wrong | Calculated by hand |
+| 10 | Test_4_Valid_Duplicate_Ready_Clean.pdf | FILL IN | Safe to approve. #INV-2026-204 has the same vendor, dates, line items and total (INR 4410.00) as #INV-2026-202, with a different invoice number | The tool does not notice an invoice that matches another one on everything except the invoice number | Compared it with #INV-2026-202 |
+| 11 | Test_5_Poor_Quality_Scan.pdf | Needs review or low confidence | Needs human review because the document is marked "SAMPLE INVOICE - NOT FOR PAYMENT". Data was consistent (2300 + 115 = 2415). AI confidence was "high". | The AI said "high" confidence for a file meant to be a poor quality scan, so its confidence cannot be fully trusted | Compared the fields with the PDF |
 
-## Bugs found and fixed while testing
-- (Example: "Public Key Retrieval is not allowed" from MySQL: fixed by adding allowPublicKeyRetrieval=true to the connection URL.)
-- (Add your own.)
 
-## What the checks cannot catch
-- A blurry scan where the AI misreads a digit but the numbers still add up.
-- The same invoice re-sent with a different invoice number.
-- Wrong vendor name spelling (for example "Acme Ltd" vs "ACME Limited") defeating the duplicate check.
+

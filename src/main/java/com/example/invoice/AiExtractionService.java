@@ -43,8 +43,14 @@ public class AiExtractionService {
             }
             Rules:
             - NEVER guess. If a value is not clearly visible, use null.
+            - vendor_name must be a name that is actually PRINTED on the document (logo, header, footer or "from" block).
+              Never take it from the file name, the invoice number, the "bill to" party or your own assumptions.
+              If no supplier name is printed anywhere, use null and say so in notes.
             - Numbers must be plain numbers (no currency symbols, no thousands commas).
             - Copy values exactly as printed, even if they look wrong. Do not fix the maths.
+            - Use confidence "high" ONLY if every field is sharp and clearly readable.
+              Use "medium" if the document is scanned, tilted, low resolution, partly cut off, or you had to read
+              any value with effort. Use "low" if the text is hard to read, handwritten, or it is not an invoice.
             - If the document is not an invoice, set everything to null, line_items to [], confidence "low", and explain in notes.
             """;
 
